@@ -11,31 +11,129 @@
    </head>
    <body>
       <div class="card animated fadeIn">
-         <p class="subtitle">Командная строка Windows</p>
+         <p class="subtitle">Командная строка Windows (CMD)</p>
+
          <h3 id="file-management">Управление файлами и папками</h3>
          <ul>
-            <li>COPY – Копирование файлов в другое место</li>
-            <li>DIR – Отобразить список файлов и папок в текущем каталоге</li>
-            <li>CD – Сменить текущий каталог</li>
-            <li>MKDIR (MD) – Создать папку</li>
-            <li>MOVE – Переместить файлы из одной папки в другую</li>
+            <li>
+               <strong>COPY</strong> – Копирование файлов.<br>
+               <em>Синтаксис:</em> <code>COPY [источник] [назначение]</code><br>
+               <em>Пример:</em> <code>COPY C:\docs\file.txt D:\backup\</code>
+            </li>
+            <li>
+               <strong>DIR</strong> – Отображение списка файлов и папок в текущем каталоге.<br>
+               <em>Опции:</em> <code>/A</code> (фильтры атрибутов), <code>/S</code> (рекурсивный поиск)
+            </li>
+            <li>
+               <strong>CD</strong> (<code>CHDIR</code>) – Смена текущего каталога.<br>
+               <em>Пример:</em> <code>CD C:\Users\Public</code> или <code>CD ..</code> (переход на уровень выше)
+            </li>
+            <li>
+               <strong>MKDIR</strong> (<code>MD</code>) – Создание папки.<br>
+               <em>Пример:</em> <code>MKDIR C:\new_folder</code>
+            </li>
+            <li>
+               <strong>MOVE</strong> – Перемещение или переименование файлов/папок.<br>
+               <em>Синтаксис:</em> <code>MOVE [источник] [назначение]</code>
+            </li>
+            <li>
+               <strong>DEL</strong> (<code>ERASE</code>) – Удаление файлов.<br>
+               <em>Пример:</em> <code>DEL file.txt</code>
+            </li>
+            <li>
+               <strong>RMDIR</strong> (<code>RD</code>) – Удаление папки.<br>
+               <em>Опция:</em> <code>/S</code> (удаление с содержимым)
+            </li>
          </ul>
-         <h3 id="processes">Приложения и процессы</h3>
+
+         <h3 id="processes">Управление процессами</h3>
          <ul>
-            <li>TASKLIST – Список выполняемых задач</li>
-            <li>TASKKILL – Остановить или прекратить выполнение задачи (для остановки задачи используется PID, который можно узнать из TASKLIST).</li>
+            <li>
+               <strong>TASKLIST</strong> – Просмотр списка запущенных процессов.<br>
+               <em>Опции:</em> <code>/FI</code> (фильтрация), <code>/V</code> (подробный вывод)
+            </li>
+            <li>
+               <strong>TASKKILL</strong> – Завершение процесса.<br>
+               <em>Синтаксис:</em> <code>TASKKILL /PID [номер] /F</code> (принудительно)<br>
+               <em>Или по имени:</em> <code>TASKKILL /IM notepad.exe /F</code>
+            </li>
          </ul>
+
          <h3 id="system-info">Системная информация</h3>
          <ul>
-            <li>DATE – Выводит или устанавливает текущую дату</li>
-            <li>TIME – Выводит или устанавливает системное время</li>
-            <li>HOSTNAME – Отображает имя компьютера</li>
-            <li>SYSTEMINFO – Отображает информацию о конфигурации компьютера</li>
-            <li>VER – Позволяет просмотреть версию Windows</li>
+            <li>
+               <strong>DATE</strong> – Вывод или установка текущей даты.<br>
+               <em>Пример:</em> <code>DATE</code> (запрос) или <code>DATE 03.09.2026</code> (установка)
+            </li>
+            <li>
+               <strong>TIME</strong> – Вывод или установка системного времени.<br>
+               <em>Пример:</em> <code>TIME</code> или <code>TIME 14:05</code>
+            </li>
+            <li>
+               <strong>HOSTNAME</strong> – Отображение имени компьютера.
+            </li>
+            <li>
+               <strong>SYSTEMINFO</strong> – Детальная информация о системе (версия ОС, ОЗУ, процессор и т.д.).
+            </li>
+            <li>
+               <strong>VER</strong> – Версия операционной системы Windows.
+            </li>
+            <li>
+               <strong>WMIC</strong> – Расширенный запрос системной информации.<br>
+               <em>Пример:</em> <code>WMIC OS GET Caption,Version</code>
+            </li>
+         </ul>
+
+         <h3 id="network">Сетевые команды</h3>
+         <ul>
+            <li>
+               <strong>PING</strong> – Проверка доступности узла.<br>
+               <em>Пример:</em> <code>PING google.com</code>
+            </li>
+            <li>
+               <strong>IPCONFIG</strong> – Информация о сетевых настройках (IP, маска, шлюз).<br>
+               <em>Опции:</em> <code>/all</code>, <code>/release</code>, <code>/renew</code>
+            </li>
+            <li>
+               <strong>NSLOOKUP</strong> – Разрешение DNS-имени в IP-адрес.<br>
+               <em>Пример:</em> <code>NSLOOKUP yandex.ru</code>
+            </li>
+            <li>
+               <strong>TRACERT</strong> – Трассировка маршрута до узла.<br>
+               <em>Пример:</em> <code>TRACERT ya.ru</code>
+            </li>
+         </ul>
+
+         <h3 id="misc">Прочие полезные команды</h3>
+         <ul>
+            <li>
+               <strong>CLS</strong> – Очистка экрана консоли.
+            </li>
+            <li>
+               <strong>ECHO</strong> – Вывод текста или переключение режима отображения команд.<br>
+               <em>Пример:</em> <code>ECHO Hello World</code>
+            </li>
+            <li>
+               <strong>EXIT</strong> – Закрытие командной строки.
+            </li>
+            <li>
+               <strong>HELP</strong> – Справка по командам.<br>
+               <em>Пример:</em> <code>HELP DIR</code>
+            </li>
+            <li>
+               <strong>PATH</strong> – Управление переменными среды (пути к исполняемым файлам).<br>
+               <em>Пример:</em> <code>PATH C:\Program Files\Java\bin;%PATH%</code>
+            </li>
          </ul>
       </div>
+
       <footer class="animated fadeIn">
+         <p class="location" align="center">
+            <a href="../index.html">Вернуться на главную</a>
+         </p>
          &copy; 2024. SkyPro
       </footer>
    </body>
 </html>
+
+
